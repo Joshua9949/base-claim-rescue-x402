@@ -135,4 +135,6 @@ app.use((err, _req, res, _next) => {
   if (err?.type === "entity.parse.failed") return res.status(400).json({ error: "Malformed JSON body." });
   res.status(500).json({ error: "Internal error." });
 });
-app.listen(PORT, () => console.log(`claim-rescue x402 (Base) on :${PORT} seller=${SELLER} network=${NETWORK} price=$0.005 builderCode=${BUILDER_CODE || "unset"}`));
+if (!process.env.VERCEL) app.listen(PORT, () => console.log(`claim-rescue x402 (Base) on :${PORT} seller=${SELLER} network=${NETWORK} price=$0.005 builderCode=${BUILDER_CODE || "unset"}`));
+
+export default app;
