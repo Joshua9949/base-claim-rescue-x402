@@ -28,7 +28,7 @@ import { validateBody, scanAddresses } from "./scan.js";
 const PORT = process.env.PORT || 4022;
 const SELLER = process.env.SELLER_WALLET_ADDRESS || "0x64359a9dE7d4836BBAD0FB9EB0A21231d70DD741";
 if (!/^0x[0-9a-fA-F]{40}$/.test(SELLER)) { console.error("SELLER_WALLET_ADDRESS invalid"); process.exit(1); }
-const BUILDER_CODE = process.env.BUILDER_CODE || "";
+const BUILDER_CODE = process.env.BUILDER_CODE || "bc_bki6omsm";
 if (BUILDER_CODE && !/^bc_[a-z0-9]+$/.test(BUILDER_CODE)) { console.error("BUILDER_CODE malformed"); process.exit(1); }
 
 const MAINNET = process.env.X402_NETWORK === "mainnet";
